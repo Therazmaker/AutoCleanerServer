@@ -503,12 +503,26 @@ namespace AutoCleanerServer
         {
             List<string> list = new List<string>();
             if (String.IsNullOrWhiteSpace(raw)) return list;
-            foreach (string p in raw.Split(','))
+
+            char[] separators = ensureDotPrefix
+                ? new char[] { ',', ';', ' ', '\t', '|', '\r', '\n' }
+                : new char[] { ',', ';', '\r', '\n' };
+
+            foreach (string p in raw.Split(separators, StringSplitOptions.RemoveEmptyEntries))
             {
                 string s = p.Trim().ToLowerInvariant();
-                if (s.Length == 0) continue;
-                if (ensureDotPrefix && !s.StartsWith(".")) s = "." + s;
-                list.Add(s);
+                if (ensureDotPrefix)
+                {
+                    s = s.Replace("*", "").Replace("?", "").Trim();
+                    s = s.TrimStart('.');
+                    if (s.Length == 0) continue;
+                    s = "." + s;
+                }
+                else
+                {
+                    if (s.Length == 0) continue;
+                }
+                if (!list.Contains(s)) list.Add(s);
             }
             return list;
         }
