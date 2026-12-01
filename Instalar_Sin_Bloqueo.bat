@@ -1,8 +1,8 @@
 @echo off
 chcp 65001 >nul
-title Instalador Nativo de AutoCleaner Server (Sin Bloqueo SmartScreen)
+title Instalador Nativo de AutoCleaner Server (Interfaz Moderna + Sin Bloqueo)
 echo =========================================================================
-echo   AUTOCLEANER SERVER v2.0 — GENERADOR NATIVO MICROSOFT .NET
+echo   AUTOCLEANER SERVER v2.1 — INTERFAZ MODERNA NATIVA MICROSOFT .NET
 echo =========================================================================
 echo.
 
@@ -17,10 +17,10 @@ if not exist "%CSC_PATH%" (
     set "CSC_PATH=%SystemRoot%\Microsoft.NET\Framework\v4.0.30319\csc.exe"
 )
 
-if exist "%~dp0AutoCleanerServer.cs" (
+if exist "%~dp0AutoCleanerWeb.cs" (
     if exist "%CSC_PATH%" (
         echo [1/2] Compilando AutoCleanerServer.exe localmente con Microsoft .NET Framework...
-        "%CSC_PATH%" /nologo /target:winexe /optimize+ /out:"%~dp0AutoCleanerServer.exe" /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.Xml.dll "%~dp0AutoCleanerServer.cs"
+        "%CSC_PATH%" /nologo /target:winexe /optimize+ /out:"%~dp0AutoCleanerServer.exe" /r:System.dll /r:System.Core.dll /r:System.Web.Extensions.dll /r:System.Windows.Forms.dll "%~dp0AutoCleanerWeb.cs"
         if %errorlevel% equ 0 (
             echo [OK] AutoCleanerServer.exe generado localmente en este servidor (100%% libre de SmartScreen).
         ) else (
@@ -30,9 +30,9 @@ if exist "%~dp0AutoCleanerServer.cs" (
 )
 
 echo.
-echo [2/2] Iniciando interfaz grafica de AutoCleaner Server...
+echo [2/2] Abriendo interfaz moderna de AutoCleaner Server...
 start "" "%~dp0AutoCleanerServer.exe"
 echo.
-echo Listo. La ventana de AutoCleaner Server ya esta abierta.
+echo Listo. La ventana de AutoCleaner Server ya se esta abriendo.
 timeout /t 3 >nul
 exit /b 0

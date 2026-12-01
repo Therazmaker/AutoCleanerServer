@@ -3,7 +3,7 @@ name: Build Native Windows .NET Executable
 on:
   push:
     paths:
-      - 'AutoCleanerServer.cs'
+      - 'AutoCleanerWeb.cs'
       - 'Instalar_Sin_Bloqueo.bat'
       - '.github/workflows/build_windows.yml'
   workflow_dispatch:
@@ -18,17 +18,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Compile with built-in Microsoft .NET Framework csc.exe
+      - name: Compile AutoCleanerWeb.cs with built-in Microsoft .NET Framework csc.exe
         shell: cmd
         run: |
-          C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /target:winexe /optimize+ /out:AutoCleanerServer.exe /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.Xml.dll AutoCleanerServer.cs
+          C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /target:winexe /optimize+ /out:AutoCleanerServer.exe /r:System.dll /r:System.Core.dll /r:System.Web.Extensions.dll /r:System.Windows.Forms.dll AutoCleanerWeb.cs
           dir AutoCleanerServer.exe
 
       - name: Package AutoCleanerServer_Windows.zip
         shell: pwsh
         run: |
           if (Test-Path AutoCleanerServer_Windows.zip) { Remove-Item AutoCleanerServer_Windows.zip -Force }
-          Compress-Archive -Path AutoCleanerServer.exe, AutoCleanerServer.cs, Instalar_Sin_Bloqueo.bat, README.md -DestinationPath AutoCleanerServer_Windows.zip -Force
+          Compress-Archive -Path AutoCleanerServer.exe, AutoCleanerWeb.cs, Instalar_Sin_Bloqueo.bat, README.md -DestinationPath AutoCleanerServer_Windows.zip -Force
           Get-Item AutoCleanerServer.exe, AutoCleanerServer_Windows.zip | Select-Object Name, Length
 
       - name: Commit compiled native .NET executable and ZIP back to main
@@ -37,4 +37,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add AutoCleanerServer.exe AutoCleanerServer_Windows.zip
-          git diff --staged --quiet || (git commit -m "Build native .NET Windows Forms AutoCleanerServer.exe [skip ci]" && git push origin HEAD:main)
+          git diff --staged --quiet || (git commit -m "Build native .NET AutoCleanerServer.exe with dark modern UI [skip ci]" && git push origin HEAD:main)
